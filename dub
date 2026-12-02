@@ -1,0 +1,5 @@
+#!/bin/zsh
+# Обёртка: запускает dub.py из локального окружения (при первом запуске — установка)
+DIR="${0:A:h}"
+[[ -x "$DIR/.venv/bin/python" ]] || "$DIR/setup.sh" || exit 1
+exec "$DIR/.venv/bin/python" "$DIR/dub.py" "$@"
